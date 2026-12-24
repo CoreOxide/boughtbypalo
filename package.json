@@ -1,0 +1,14 @@
+{
+  "name": "boughtbypalo",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev": "pnpm --filter @boughtbypalo/data build && pnpm --filter @boughtbypalo/web dev",
+    "build": "pnpm --filter @boughtbypalo/data build && pnpm --filter @boughtbypalo/web build",
+    "test": "pnpm --filter @boughtbypalo/data build && pnpm -r test",
+    "typecheck": "pnpm --filter @boughtbypalo/data build && pnpm -r typecheck",
+    "synth": "pnpm build && pnpm --filter @boughtbypalo/infra synth",
+    "deploy": "pnpm build && pnpm --filter @boughtbypalo/infra deploy"
+  }
+}

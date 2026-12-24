@@ -1,0 +1,26 @@
+{
+  "name": "@boughtbypalo/data",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/compile-yaml.mjs && tsc",
+    "test": "node scripts/compile-yaml.mjs && vitest run",
+    "typecheck": "node scripts/compile-yaml.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}

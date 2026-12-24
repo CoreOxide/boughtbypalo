@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Build data & web
+        run: pnpm build
+      - name: Verify 34 build-time OG PNGs and key routes
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const ogDir = "apps/web/dist/og";
+            const pngs = fs.readdirSync(ogDir).filter(f => f.endsWith(".png"));
+            if (pngs.length !== 34) throw new Error(`Expected 34 OG PNGs, found ${pngs.length}`);
+            for (const f of pngs) {
+              const buf = fs.readFileSync(path.join(ogDir, f));
+              if (buf.subarray(0, 4).toString("hex") !== "89504e47") {
+                throw new Error(`Invalid PNG header: ${f}`);
+              }
+              if (buf.byteLength <= 5000) {
+                throw new Error(`Suspiciously small PNG (${buf.byteLength}B): ${f}`);
+              }
+            }
+            for (const p of [
+              "apps/web/dist/index.html",
+              "apps/web/dist/404.html",
+              "apps/web/dist/acquisitions/terra-security/index.html",
+            ]) {
+              if (!fs.existsSync(p)) throw new Error(`Missing built route: ${p}`);
+            }
+            console.log(`Verified ${pngs.length} valid OG PNGs (>5KB each) and core routes.`);
+          '
+      - name: Run unit & CDK assertion tests
+        run: pnpm test
+      - name: Typecheck workspace
+        run: pnpm typecheck
+      - name: Synthesize AWS CDK stack
+        run: pnpm --filter @boughtbypalo/infra synth

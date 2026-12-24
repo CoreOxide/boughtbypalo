@@ -1,0 +1,56 @@
+name: Report a New Platformization
+description: Palo Alto Networks just bought another startup. Reset the counter to 0.
+title: "[ACQUISITION] <Startup Name>"
+labels: ["new-acquisition", "counter-reset"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Did Palo Alto Networks acquire another cybersecurity (or observability, or AI training) startup before lunch?
+        Fill out the details below so we can add it to `packages/data/acquisitions.yaml` and reset `boughtbypalo.com` to **0 DAYS**.
+  - type: input
+    id: startup
+    attributes:
+      label: Startup Name
+      placeholder: e.g., Terra Security
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Announcement Date (YYYY-MM-DD)
+      placeholder: 2026-12-23
+    validations:
+      required: true
+  - type: input
+    id: price
+    attributes:
+      label: Reported Price / Valuation
+      placeholder: e.g., ~$500M (reported) or Undisclosed
+    validations:
+      required: true
+  - type: checkboxes
+    id: israel
+    attributes:
+      label: Origin Check
+      options:
+        - label: Founded or R&D headquartered in Israel (Tel Aviv / Herzliya pipeline)
+  - type: input
+    id: destination
+    attributes:
+      label: Announced / Inevitable Destination Brand
+      placeholder: e.g., Cortex Cloud, Prisma AIRS, Idira, Unit 42
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Press Release or Reputable News URL
+      placeholder: https://www.paloaltonetworks.com/company/press/...
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: Optional 1-Sentence Deadpan Verdict
+      placeholder: e.g., Bought two days before Christmas because PTO cannot pause platformization.

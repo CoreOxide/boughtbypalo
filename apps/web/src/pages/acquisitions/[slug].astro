@@ -1,0 +1,171 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ACQUISITIONS, type Acquisition } from "@boughtbypalo/data";
+
+export function getStaticPaths() {
+  return ACQUISITIONS.map((deal, idx) => ({
+    params: { slug: deal.slug },
+    props: {
+      deal,
+      prevDeal: ACQUISITIONS[idx - 1] ?? null,
+      nextDeal: ACQUISITIONS[idx + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  deal: Acquisition;
+  prevDeal: Acquisition | null;
+  nextDeal: Acquisition | null;
+}
+
+const { deal, prevDeal, nextDeal } = Astro.props;
+const shareText = encodeURIComponent(
+  `${deal.name} (${deal.announcedDate}, ${deal.priceDisplay}) -> ${deal.rebrandChain.at(-1)} — tracked on boughtbypalo.com`,
+);
+const pageUrl = `https://boughtbypalo.com/acquisitions/${deal.slug}`;
+const xShareUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${encodeURIComponent(pageUrl)}`;
+---
+
+<BaseLayout
+  title={`${deal.name} — boughtbypalo.com Incident Record`}
+  description={`${deal.name} (${deal.announcedDate}, ${deal.priceDisplay}). ${deal.verdict}`}
+  ogImage={`/og/${deal.slug}.png`}
+  canonicalPath={`/acquisitions/${deal.slug}`}
+>
+  <div class="mx-auto max-w-3xl space-y-8">
+    <a href="/#incidents" class="inline-flex items-center font-mono-tabular text-xs text-[var(--muted)] hover:text-[#FA582D]">
+      ← Back to Incident Log
+    </a>
+
+    <article class="space-y-6 rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+      <div class="flex flex-wrap items-center gap-2 font-mono-tabular text-xs">
+        <span class="rounded bg-[#FA582D] px-2 py-0.5 font-bold text-white">
+          INCIDENT RECORD
+        </span>
+        {deal.isIsrael && (
+          <span class="rounded border border-[var(--border)] bg-[var(--content)] px-2 py-0.5 text-[var(--fg)]">
+            Tel Aviv Pipeline
+          </span>
+        )}
+        <span class="text-[var(--muted)]">{deal.announcedDate}</span>
+      </div>
+
+      <div>
+        <h1 class="text-3xl font-black tracking-tight sm:text-4xl">{deal.name}</h1>
+        <p class="mt-3 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
+          {deal.verdict}
+        </p>
+      </div>
+
+      <dl class="grid grid-cols-2 gap-3 border-y border-[var(--border)] py-5 font-mono-tabular text-xs sm:grid-cols-4">
+        <div>
+          <dt class="uppercase text-[var(--muted)]">Announced</dt>
+          <dd class="mt-1 font-bold text-[var(--fg)]">{deal.announcedDate}</dd>
+        </div>
+        <div>
+          <dt class="uppercase text-[var(--muted)]">Reported Price</dt>
+          <dd class="mt-1 font-bold text-[#FA582D]">{deal.priceDisplay}</dd>
+        </div>
+        <div>
+          <dt class="uppercase text-[var(--muted)]">Origin</dt>
+          <dd class="mt-1 font-bold text-[var(--fg)]">{deal.hqCity}</dd>
+        </div>
+        <div>
+          <dt class="uppercase text-[var(--muted)]">Closed</dt>
+          <dd class="mt-1 font-bold text-[var(--fg)]">{deal.closedDate ?? "Pending"}</dd>
+        </div>
+      </dl>
+
+      <div class="space-y-2">
+        <h2 class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[var(--muted)]">
+          Platformization Rebrand Lineage
+        </h2>
+        <div class="flex flex-wrap items-center gap-2 font-mono-tabular text-sm">
+          {deal.rebrandChain.map((step, i) => (
+            <>
+              {i > 0 && <span class="font-bold text-[#FA582D]">→</span>}
+              <span
+                class={
+                  i === deal.rebrandChain.length - 1
+                    ? "rounded-md border border-[#FA582D]/40 bg-[#FA582D]/10 px-3 py-1.5 font-bold text-[var(--fg)]"
+                    : "rounded-md border border-[var(--border)] bg-[var(--content)] px-3 py-1.5 text-[var(--muted)]"
+                }
+              >
+                {step}
+              </span>
+            </>
+          ))}
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 pt-2">
+        <a
+          href={deal.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md bg-[#FA582D] px-4 py-2 text-xs font-mono-tabular font-bold text-white transition hover:brightness-110"
+        >
+          View Primary Source ↗
+        </a>
+        <a
+          href={xShareUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md border border-[var(--border)] bg-[var(--content)] px-4 py-2 text-xs font-mono-tabular font-bold text-[var(--fg)] hover:border-[#FA582D]"
+        >
+          Share on X
+        </a>
+        <button
+          id="copy-deal-url"
+          type="button"
+          data-url={pageUrl}
+          class="cursor-pointer rounded-md border border-[var(--border)] bg-[var(--content)] px-4 py-2 text-xs font-mono-tabular font-bold text-[var(--fg)] hover:border-[#FA582D]"
+        >
+          Copy Slack Link
+        </button>
+      </div>
+    </article>
+
+    <div class="grid gap-3 sm:grid-cols-2">
+      {prevDeal ? (
+        <a
+          href={`/acquisitions/${prevDeal.slug}`}
+          class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 transition hover:border-[#FA582D]"
+        >
+          <div class="font-mono-tabular text-xs text-[var(--muted)]">← Newer Deal</div>
+          <div class="mt-1 font-bold">{prevDeal.name}</div>
+        </a>
+      ) : (
+        <div />
+      )}
+      {nextDeal ? (
+        <a
+          href={`/acquisitions/${nextDeal.slug}`}
+          class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4 text-right transition hover:border-[#FA582D]"
+        >
+          <div class="font-mono-tabular text-xs text-[var(--muted)]">Older Deal →</div>
+          <div class="mt-1 font-bold">{nextDeal.name}</div>
+        </a>
+      ) : (
+        <div />
+      )}
+    </div>
+  </div>
+
+  <script is:inline>
+    const btn = document.getElementById("copy-deal-url");
+    if (btn) {
+      btn.addEventListener("click", async () => {
+        const url = btn.getAttribute("data-url") || window.location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+        } catch (e) {}
+        btn.textContent = "Copied!";
+        setTimeout(() => {
+          btn.textContent = "Copy Slack Link";
+        }, 1800);
+      });
+    }
+  </script>
+</BaseLayout>

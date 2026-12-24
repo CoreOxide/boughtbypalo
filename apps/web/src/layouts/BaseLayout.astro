@@ -1,0 +1,104 @@
+---
+import "../styles/global.css";
+import { ThemeToggle } from "../components/ThemeToggle";
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description,
+  ogImage = "/og/default.png",
+  canonicalPath = Astro.url.pathname,
+} = Astro.props;
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://boughtbypalo.com";
+const canonicalUrl = `${siteUrl}${canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`}`;
+const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "light") {
+            document.documentElement.classList.remove("dark");
+          } else if (saved === "dark") {
+            document.documentElement.classList.add("dark");
+          } else if (window.matchMedia && !window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">
+    <header class="border-b border-[var(--border)] bg-[var(--sidebar)]">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <a href="/" class="flex items-center gap-2 text-xs sm:text-sm font-mono-tabular font-bold tracking-tight">
+          <span class="inline-block h-3 w-3 rounded-sm bg-[#FA582D]" aria-hidden="true"></span>
+          <span>BOUGHTBYPALO.COM</span>
+        </a>
+        <nav aria-label="Primary" class="flex items-center gap-2 sm:gap-4 text-xs font-mono-tabular">
+          <a href="/#incidents" class="text-[var(--muted)] hover:text-[var(--fg)] hidden sm:inline">Incidents</a>
+          <a href="/#triage" class="text-[var(--muted)] hover:text-[var(--fg)] hidden sm:inline">Triage Quiz</a>
+          <a href="/#badges" class="text-[var(--muted)] hover:text-[var(--fg)] hidden sm:inline">Badge API</a>
+          <a
+            href="https://github.com/CoreOxide/boughtbypalo/issues/new?template=new-acquisition.yml"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-md border border-[#FA582D]/50 bg-[#FA582D]/10 px-2.5 py-1.5 font-bold text-[#FA582D] transition hover:bg-[#FA582D] hover:text-white"
+          >
+            Report Deal
+          </a>
+          <ThemeToggle client:load />
+        </nav>
+      </div>
+    </header>
+    <div class="caution-stripe" aria-hidden="true"></div>
+
+    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
+      <slot />
+    </main>
+
+    <footer class="mt-12 border-t border-[var(--border)] bg-[var(--sidebar)] px-4 py-8 text-center text-xs text-[var(--muted)]">
+      <div class="mx-auto max-w-4xl space-y-2">
+        <p class="font-mono-tabular">
+          Unofficial parody tracker — not affiliated with Palo Alto Networks. Deal dates, valuations, and brand lineages sourced from public press releases, SEC filings, and press reports.
+        </p>
+        <p class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          <a href="/api/status.json" class="underline hover:text-[var(--fg)]">Status JSON</a>
+          <a href="/api/badge.svg" class="underline hover:text-[var(--fg)]">Live SVG Badge</a>
+          <a href="https://github.com/CoreOxide/boughtbypalo" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--fg)]">GitHub Repo</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

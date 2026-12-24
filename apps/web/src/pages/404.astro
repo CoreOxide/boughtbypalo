@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="404 — Startup Not Found | boughtbypalo.com"
+  description="This page could not be found — Palo Alto Networks probably acquired it and renamed it Cortex Cloud."
+  canonicalPath="/404"
+>
+  <section class="mx-auto max-w-xl rounded-xl border-2 border-[var(--border)] bg-[var(--surface)] p-8 text-center space-y-5 my-12">
+    <div class="font-mono-tabular text-6xl font-black text-[#FA582D]">404</div>
+    <h1 class="text-2xl font-bold tracking-tight">Startup Not Found</h1>
+    <p class="text-sm text-[var(--muted)] leading-relaxed">
+      Palo Alto Networks probably acquired this URL and renamed it <strong>Cortex Cloud</strong>.
+    </p>
+    <a
+      href="/"
+      class="inline-block rounded-md bg-[#FA582D] px-5 py-2.5 text-sm font-mono-tabular font-bold text-white transition hover:brightness-110"
+    >
+      Return to Incident Board
+    </a>
+  </section>
+</BaseLayout>

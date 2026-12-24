@@ -1,0 +1,657 @@
+# Complete verified Palo Alto Networks acquisition history (2014 – Dec 23, 2026)
+# Ordered reverse-chronologically. Run `pnpm test && pnpm build` after editing.
+
+- slug: terra-security
+  name: Terra Security
+  announcedDate: "2026-12-23"
+  announcedTimestampUtc: "2026-12-23T14:00:00Z"
+  closedDate: null
+  priceDisplay: "~$500M–$550M (rep.)"
+  priceMillions: 525
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: Agentic Offensive Pentesting
+  rebrandChain:
+    - Terra Security
+    - Cortex Cloud
+  tags:
+    - dec2026
+    - "2026"
+    - israel
+  verdict: Announced two days before Christmas. Even holiday PTO cannot pause platformization.
+  sourceUrl: https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders
+
+- slug: clutch-security
+  name: Clutch Security
+  announcedDate: "2026-12-17"
+  announcedTimestampUtc: "2026-12-17T14:00:00Z"
+  closedDate: null
+  priceDisplay: "~$500M (rep.)"
+  priceMillions: 500
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: Non-Human Identity (NHI) & AI Agent Access
+  rebrandChain:
+    - Clutch Security
+    - Prisma AIRS / Idira
+  tags:
+    - dec2026
+    - "2026"
+    - israel
+  verdict: Bought six days before Terra to govern the tokens of autonomous AI agents buying other startups.
+  sourceUrl: https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-clutch-security-to-discover-and-secure-all-ai-agent-identities-across-the-enterprise
+
+- slug: tamnoon
+  name: Tamnoon
+  announcedDate: "2026-12-10"
+  announcedTimestampUtc: "2026-12-10T15:00:00Z"
+  closedDate: null
+  priceDisplay: "~$70M (est.)"
+  priceMillions: 70
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: Cloud Remediation
+  rebrandChain:
+    - Tamnoon
+    - Unit 42
+  tags:
+    - dec2026
+    - "2026"
+    - israel
+  verdict: Part of the Dec 10 Israeli startup three-pack. Plot twist — routed to Unit 42 instead of Cortex Cloud.
+  sourceUrl: https://www.timesofisrael.com/palo-alto-networks-buys-3-israeli-startups-to-bolster-its-ai-cybersecurity-platform/
+
+- slug: beacon-security
+  name: Beacon Security
+  announcedDate: "2026-12-10"
+  announcedTimestampUtc: "2026-12-10T14:30:00Z"
+  closedDate: null
+  priceDisplay: "Tens of $M (est.)"
+  priceMillions: 40
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: AI SOC Security Data Pipelines
+  rebrandChain:
+    - Beacon Security
+    - Cortex
+  tags:
+    - dec2026
+    - "2026"
+    - israel
+  verdict: Reported same day as Tamnoon and Botanica — buying in bulk saves on M&A legal fees.
+  sourceUrl: https://www.sdxcentral.com/news/palo-alto-networks-acquires-three-new-firms/
+
+- slug: botanica-software-labs
+  name: Botanica Software Labs
+  announcedDate: "2026-12-10"
+  announcedTimestampUtc: "2026-12-10T14:00:00Z"
+  closedDate: null
+  priceDisplay: "Tens of $M (est.)"
+  priceMillions: 40
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: AI Security Engineering & Research
+  rebrandChain:
+    - Botanica Software Labs
+    - PANW Research
+  tags:
+    - dec2026
+    - "2026"
+    - israel
+  verdict: Completes the historic December 10 Tel Aviv shopping cart checkout.
+  sourceUrl: https://pulse.latio.tech/p/palo-alto-networks-acquisitions-2026
+
+- slug: applied-compute
+  name: Applied Compute
+  announcedDate: "2026-11-18"
+  announcedTimestampUtc: "2026-11-18T14:00:00Z"
+  closedDate: null
+  priceDisplay: "$4.5B (all-stock)"
+  priceMillions: 4500
+  originCountry: USA
+  hqCity: San Francisco, CA
+  isIsrael: false
+  category: Open-Weight AI Post-Training & Inference
+  rebrandChain:
+    - Applied Compute
+    - AI Security Portfolio
+  tags:
+    - "2026"
+    - mega
+  verdict: Second-largest announced deal ever. Because enterprise firewalls now also post-train your LLM.
+  sourceUrl: https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-applied-compute--bringing-secure-open-weight-ai-to-the-enterprise
+
+- slug: console
+  name: Console
+  announcedDate: "2026-09-01"
+  announcedTimestampUtc: "2026-09-01T14:00:00Z"
+  closedDate: "2026-09-01"
+  priceDisplay: "~$500M (est.)"
+  priceMillions: 500
+  originCountry: USA
+  hqCity: San Francisco, CA
+  isIsrael: false
+  category: AI-First Agentic Workflows
+  rebrandChain:
+    - Console
+    - Cortex / Agentic Ops
+  tags:
+    - "2026"
+  verdict: "Peak press-release comedy: 'Palo Alto Networks Acquires Console to Agentify Security' amid jokes about having 14 consoles."
+  sourceUrl: https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-acquires-console-agentify-security
+
+- slug: embrace
+  name: Embrace
+  announcedDate: "2026-07-21"
+  announcedTimestampUtc: "2026-07-21T14:00:00Z"
+  closedDate: "2026-08-27"
+  priceDisplay: Undisclosed
+  priceMillions: null
+  originCountry: USA
+  hqCity: Culver City, CA
+  isIsrael: false
+  category: OpenTelemetry Mobile & Web RUM
+  rebrandChain:
+    - Embrace
+    - Observability / ADEM
+  tags:
+    - "2026"
+  verdict: Measures how quickly users click, swipe, and switch between 14 separate SSO tabs.
+  sourceUrl: https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-extend-leading-observability-platform
+
+- slug: portkey
+  name: Portkey
+  announcedDate: "2026-04-30"
+  announcedTimestampUtc: "2026-04-30T14:00:00Z"
+  closedDate: "2026-05-29"
+  priceDisplay: Undisclosed
+  priceMillions: null
+  originCountry: USA
+  hqCity: San Francisco, CA
+  isIsrael: false
+  category: MIT-Licensed AI Gateway
+  rebrandChain:
+    - Portkey
+    - Prisma AIRS AI Gateway
+  tags:
+    - "2026"
+  verdict: Closed May 29, 2026; commercial GA shipped six weeks later metered via Software NGFW credits.
+  sourceUrl: https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents
+
+- slug: koi-security
+  name: Koi Security
+  announcedDate: "2026-02-17"
+  announcedTimestampUtc: "2026-02-17T14:00:00Z"
+  closedDate: "2026-04-01"
+  priceDisplay: "~$400M (rep.)"
+  priceMillions: 400
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: Agentic Endpoint & MCP Security
+  rebrandChain:
+    - Koi Security
+    - Prisma Access Browser / Cortex XDR
+  tags:
+    - "2026"
+    - israel
+  verdict: Secured browser extensions and MCP servers before your CISO even knew what MCP stood for.
+  sourceUrl: https://en.globes.co.il/en/article-palo-alto-networks-1001568060
+
+- slug: chronosphere
+  name: Chronosphere
+  announcedDate: "2025-11-19"
+  announcedTimestampUtc: "2025-11-19T14:00:00Z"
+  closedDate: "2026-01-15"
+  priceDisplay: "$3.35B"
+  priceMillions: 3350
+  originCountry: USA
+  hqCity: New York, NY
+  isIsrael: false
+  category: Cloud-Native Observability
+  rebrandChain:
+    - Chronosphere
+    - Observability / Cortex AgentiX
+  tags:
+    - mega
+  verdict: The official moment even non-cybersecurity infrastructure ceased to be safe from platformization.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: cyberark
+  name: CyberArk
+  announcedDate: "2025-07-30"
+  announcedTimestampUtc: "2025-07-30T14:00:00Z"
+  closedDate: "2026-02-11"
+  priceDisplay: "$25B ann. ($21.1B close)"
+  priceMillions: 25000
+  originCountry: Israel / USA
+  hqCity: Petah Tikva / Newton, MA
+  isIsrael: true
+  category: Identity Security & PAM
+  rebrandChain:
+    - CyberArk (+ Venafi)
+    - Idira Identity Platform
+  tags:
+    - mega
+    - israel
+  verdict: "Russian nesting doll megadeal: came with Venafi stuffed inside and triggered a TASE: CYBR dual-listing."
+  sourceUrl: https://www.sec.gov/Archives/edgar/data/1327567/000119312526045600/d40626dex991.htm
+
+- slug: protect-ai
+  name: Protect AI
+  announcedDate: "2025-04-28"
+  announcedTimestampUtc: "2025-04-28T14:00:00Z"
+  closedDate: "2025-07-22"
+  priceDisplay: "~$500M–$700M (rep.)"
+  priceMillions: 600
+  originCountry: USA
+  hqCity: Seattle, WA
+  isIsrael: false
+  category: AI/ML Security & LLM Guard
+  rebrandChain:
+    - Protect AI
+    - Prisma AIRS
+  tags: []
+  verdict: Sparked the 2025–2026 AI security shopping spree and birthed the Prisma AIRS acronym.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: ibm-qradar-saas
+  name: IBM QRadar SaaS
+  announcedDate: "2024-05-15"
+  announcedTimestampUtc: "2024-05-15T14:00:00Z"
+  closedDate: "2024-09-03"
+  priceDisplay: "~$500M (rep.)"
+  priceMillions: 500
+  originCountry: USA
+  hqCity: Armonk, NY
+  isIsrael: false
+  category: Cloud SIEM Assets
+  rebrandChain:
+    - IBM QRadar SaaS
+    - Sunset
+    - Cortex XSIAM
+  tags:
+    - double
+  verdict: Bought IBM's cloud SIEM customer list mainly to tell everyone to migrate off it.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: talon-cyber-security
+  name: Talon Cyber Security
+  announcedDate: "2023-11-06"
+  announcedTimestampUtc: "2023-11-06T14:00:00Z"
+  closedDate: "2023-12-18"
+  priceDisplay: "~$625M (rep.)"
+  priceMillions: 625
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: Enterprise Secure Browser
+  rebrandChain:
+    - Talon Cyber Security
+    - Prisma Access Browser
+  tags:
+    - israel
+  verdict: Announced six days after Dig Security — a casual ~$1B Israeli shopping week.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: dig-security
+  name: Dig Security
+  announcedDate: "2023-10-31"
+  announcedTimestampUtc: "2023-10-31T14:00:00Z"
+  closedDate: "2023-12-18"
+  priceDisplay: "~$315M–$400M (rep.)"
+  priceMillions: 355
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: Multicloud DSPM
+  rebrandChain:
+    - Dig Security
+    - Prisma Cloud DSPM
+    - Cortex Cloud
+  tags:
+    - israel
+    - double
+  verdict: Double-rebrand survivor — barely unpacked in Prisma Cloud before moving to Cortex Cloud.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: cider-security
+  name: Cider Security
+  announcedDate: "2022-11-17"
+  announcedTimestampUtc: "2022-11-17T14:00:00Z"
+  closedDate: "2022-12-09"
+  priceDisplay: "$195M cash (~$300M rep.)"
+  priceMillions: 195
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: AppSec & CI/CD Supply Chain
+  rebrandChain:
+    - Cider Security
+    - Prisma Cloud AppSec
+    - Cortex Cloud
+  tags:
+    - israel
+    - double
+  verdict: Secured CI/CD pipelines just long enough to watch its own brand get replaced twice.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: bridgecrew
+  name: Bridgecrew
+  announcedDate: "2021-02-16"
+  announcedTimestampUtc: "2021-02-16T14:00:00Z"
+  closedDate: "2021-03-04"
+  priceDisplay: "$156M"
+  priceMillions: 156
+  originCountry: Israel / USA
+  hqCity: Tel Aviv / San Francisco
+  isIsrael: true
+  category: IaC Security (Checkov)
+  rebrandChain:
+    - Bridgecrew
+    - Prisma Cloud Code Security
+    - Cortex Cloud
+  tags:
+    - israel
+    - double
+  verdict: DevSecOps open-source darling that passed through Prisma on its inevitable journey to Cortex.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: expanse
+  name: Expanse
+  announcedDate: "2020-11-11"
+  announcedTimestampUtc: "2020-11-11T14:00:00Z"
+  closedDate: "2020-12-15"
+  priceDisplay: "$800M"
+  priceMillions: 800
+  originCountry: USA
+  hqCity: San Francisco, CA
+  isIsrael: false
+  category: Attack Surface Management
+  rebrandChain:
+    - Expanse
+    - Cortex Xpanse
+  tags: []
+  verdict: Discovers every forgotten shadow-IT server on the internet, including old acquisition subdomains.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: the-crypsis-group
+  name: The Crypsis Group
+  announcedDate: "2020-08-24"
+  announcedTimestampUtc: "2020-08-24T14:00:00Z"
+  closedDate: "2020-09-24"
+  priceDisplay: "$265M"
+  priceMillions: 265
+  originCountry: USA
+  hqCity: McLean, VA
+  isIsrael: false
+  category: Incident Response & Forensics
+  rebrandChain:
+    - The Crypsis Group
+    - Unit 42
+  tags: []
+  verdict: Turned PANW's threat research team into the incident-response crew you call at 3 AM.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: cloudgenix
+  name: CloudGenix
+  announcedDate: "2020-03-31"
+  announcedTimestampUtc: "2020-03-31T14:00:00Z"
+  closedDate: "2020-04-21"
+  priceDisplay: "$420M"
+  priceMillions: 420
+  originCountry: USA
+  hqCity: San Jose, CA
+  isIsrael: false
+  category: Cloud-Delivered SD-WAN
+  rebrandChain:
+    - CloudGenix
+    - Prisma SD-WAN
+  tags: []
+  verdict: Quietly escaped the Cortex Cloud rename by anchoring the Prisma SASE hardware side.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: aporeto
+  name: Aporeto
+  announcedDate: "2019-11-25"
+  announcedTimestampUtc: "2019-11-25T14:00:00Z"
+  closedDate: "2019-12-13"
+  priceDisplay: "$150M"
+  priceMillions: 150
+  originCountry: USA
+  hqCity: San Jose, CA
+  isIsrael: false
+  category: Cloud Microsegmentation
+  rebrandChain:
+    - Aporeto
+    - Prisma Cloud Microsegmentation
+    - Cortex Cloud
+  tags:
+    - double
+  verdict: Capped off 2019's five-deal shopping spree right before Thanksgiving.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: zingbox
+  name: Zingbox
+  announcedDate: "2019-09-04"
+  announcedTimestampUtc: "2019-09-04T14:00:00Z"
+  closedDate: "2019-09-25"
+  priceDisplay: "$75M"
+  priceMillions: 75
+  originCountry: USA
+  hqCity: Mountain View, CA
+  isIsrael: false
+  category: Enterprise & Healthcare IoT Security
+  rebrandChain:
+    - Zingbox
+    - Strata IoT Security
+  tags: []
+  verdict: Proved even hospital infusion pumps can be platformized.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: puresec
+  name: PureSec
+  announcedDate: "2019-05-29"
+  announcedTimestampUtc: "2019-05-29T14:00:00Z"
+  closedDate: "2019-06-21"
+  priceDisplay: "~$47M (rep.)"
+  priceMillions: 47
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: Serverless Function Security
+  rebrandChain:
+    - PureSec
+    - Prisma Cloud
+    - Cortex Cloud
+  tags:
+    - israel
+    - double
+  verdict: Announced the exact same day as Twistlock — the original zero-day acquisition gap BOGO.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: twistlock
+  name: Twistlock
+  announcedDate: "2019-05-29"
+  announcedTimestampUtc: "2019-05-29T14:00:00Z"
+  closedDate: "2019-07-09"
+  priceDisplay: "$410M"
+  priceMillions: 410
+  originCountry: Israel / USA
+  hqCity: Herzliya / Portland, OR
+  isIsrael: true
+  category: Container Workload Security (CWPP)
+  rebrandChain:
+    - Twistlock
+    - Prisma Cloud Compute
+    - Cortex Cloud
+  tags:
+    - israel
+    - double
+  verdict: Seven years later, API paths and CLI flags still whisper '/twistlock/' in the dark.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: demisto
+  name: Demisto
+  announcedDate: "2019-02-19"
+  announcedTimestampUtc: "2019-02-19T14:00:00Z"
+  closedDate: "2019-03-27"
+  priceDisplay: "$560M"
+  priceMillions: 560
+  originCountry: Israel / USA
+  hqCity: Tel Aviv / Cupertino, CA
+  isIsrael: true
+  category: SOAR Automation
+  rebrandChain:
+    - Demisto
+    - Cortex XSOAR
+  tags:
+    - israel
+  verdict: Alumni exited cleanly and immediately sparked another wave of Israeli security startups.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: redlock
+  name: RedLock
+  announcedDate: "2018-10-03"
+  announcedTimestampUtc: "2018-10-03T14:00:00Z"
+  closedDate: "2018-10-30"
+  priceDisplay: "$173M"
+  priceMillions: 173
+  originCountry: USA
+  hqCity: Menlo Park, CA
+  isIsrael: false
+  category: Cloud Threat Defense (CSPM)
+  rebrandChain:
+    - RedLock
+    - Prisma Cloud
+    - Cortex Cloud
+  tags:
+    - double
+  verdict: Nikesh Arora's very first acquisition. Nobody knew what was about to happen to their checkbook.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: secdo
+  name: Secdo
+  announcedDate: "2018-04-24"
+  announcedTimestampUtc: "2018-04-24T14:00:00Z"
+  closedDate: "2018-04-30"
+  priceDisplay: "~$100M (rep.)"
+  priceMillions: 100
+  originCountry: Israel
+  hqCity: Ra'anana
+  isIsrael: true
+  category: Thread-Level EDR
+  rebrandChain:
+    - Secdo
+    - Traps
+    - Cortex XDR
+  tags:
+    - israel
+    - double
+  verdict: Survived the Traps era to take up permanent residence inside Cortex XDR.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: evident-io
+  name: Evident.io
+  announcedDate: "2018-03-14"
+  announcedTimestampUtc: "2018-03-14T14:00:00Z"
+  closedDate: "2018-03-26"
+  priceDisplay: "$300M"
+  priceMillions: 300
+  originCountry: USA
+  hqCity: Pleasanton, CA
+  isIsrael: false
+  category: Public Cloud Security (CSPM)
+  rebrandChain:
+    - Evident.io
+    - Prisma Cloud
+    - Cortex Cloud
+  tags:
+    - double
+  verdict: One of the founding bricks of Prisma Cloud — later moved upstairs into Cortex Cloud.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: lightcyber
+  name: LightCyber
+  announcedDate: "2017-02-28"
+  announcedTimestampUtc: "2017-02-28T14:00:00Z"
+  closedDate: "2017-02-28"
+  priceDisplay: "~$105M (rep.)"
+  priceMillions: 105
+  originCountry: Israel
+  hqCity: Ramat Gan
+  isIsrael: true
+  category: Behavioral Attack Detection
+  rebrandChain:
+    - LightCyber
+    - Magnifier
+    - Cortex XDR
+  tags:
+    - israel
+    - double
+  verdict: Arrived as LightCyber, stopped by Magnifier, settled inside Cortex XDR.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: cirrosecure
+  name: CirroSecure
+  announcedDate: "2015-05-26"
+  announcedTimestampUtc: "2015-05-26T14:00:00Z"
+  closedDate: "2015-05-26"
+  priceDisplay: Undisclosed
+  priceMillions: null
+  originCountry: USA
+  hqCity: Los Altos, CA
+  isIsrael: false
+  category: SaaS Application Security (CASB)
+  rebrandChain:
+    - CirroSecure
+    - Aperture
+    - Prisma SaaS
+  tags:
+    - double
+  verdict: Early proof that no product name survives contact with Palo Alto marketing.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: cyvera
+  name: Cyvera
+  announcedDate: "2014-03-24"
+  announcedTimestampUtc: "2014-03-24T14:00:00Z"
+  closedDate: "2014-04-21"
+  priceDisplay: "~$200M (rep.)"
+  priceMillions: 200
+  originCountry: Israel
+  hqCity: Tel Aviv
+  isIsrael: true
+  category: Zero-Day Endpoint Prevention
+  rebrandChain:
+    - Cyvera
+    - Traps
+    - Cortex XDR
+  tags:
+    - israel
+    - double
+  verdict: Patient zero of the Tel Aviv → Santa Clara conveyor belt. Still echoed in endpoint slides.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions
+
+- slug: morta-security
+  name: Morta Security
+  announcedDate: "2014-01-14"
+  announcedTimestampUtc: "2014-01-14T14:00:00Z"
+  closedDate: "2014-01-14"
+  priceDisplay: Undisclosed
+  priceMillions: null
+  originCountry: USA
+  hqCity: Palo Alto, CA
+  isIsrael: false
+  category: Behavioral Threat Detection
+  rebrandChain:
+    - Morta Security
+    - WildFire / Traps
+  tags: []
+  verdict: Literal local pickup from Palo Alto, California. The calm before the $41B storm.
+  sourceUrl: https://www.paloaltonetworks.com/cyberpedia/palo-alto-networks-strategic-acquisitions

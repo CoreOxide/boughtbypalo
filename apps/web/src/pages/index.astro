@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SafetyBoardHero } from "../components/SafetyBoardHero";
+import { TriageQuiz } from "../components/TriageQuiz";
+import { IncidentFeed } from "../components/IncidentFeed";
+import { BadgeEmbedDrawer } from "../components/BadgeEmbedDrawer";
+import { ACQUISITIONS, computeStats } from "@boughtbypalo/data";
+
+const stats = computeStats();
+---
+
+<BaseLayout
+  title="boughtbypalo.com — Days Since Palo Alto Networks Acquired a Startup"
+  description={`Unofficial parody tracker of Palo Alto Networks' ${stats.totalDeals} verified acquisitions (~$${stats.headlineSpendBillions}B+ headline spend). Latest: ${stats.latestDeal.name} (${stats.latestDeal.announcedDate}).`}
+  ogImage="/og/default.png"
+  canonicalPath="/"
+>
+  <div class="space-y-10">
+    <SafetyBoardHero client:load initialStats={stats} />
+    <TriageQuiz client:visible />
+    <IncidentFeed client:visible acquisitions={ACQUISITIONS} />
+    <BadgeEmbedDrawer client:visible daysSinceLast={stats.daysSinceLast} />
+  </div>
+</BaseLayout>
