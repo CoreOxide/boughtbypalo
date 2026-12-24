@@ -13,12 +13,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Run zero-dep local Node tests
+        run: node --test scripts/verify-local.test.mjs
+
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
-      - name: Build data & web
-        run: pnpm build
-      - name: Verify 34 build-time OG PNGs and key routes
+        shell: bash
         run: |
+          set +e
+          pnpm install --no-frozen-lockfile --reporter=append-only > /tmp/install.log 2>&1
+          code=$?
+          cat /tmp/install.log
+          if [ "$code" -ne 0 ]; then
+            msg=$(tail -n 40 /tmp/install.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
+            echo "::error title=pnpm install failed::$msg"
+            exit "$code"
+          fi
+
+      - name: Build data & web
+        shell: bash
+        run: |
+          set +e
+          pnpm build > /tmp/build.log 2>&1
+          code=$?
+          cat /tmp/build.log
+          if [ "$code" -ne 0 ]; then
+            msg=$(tail -n 40 /tmp/build.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
+            echo "::error title=pnpm build failed::$msg"
+            exit "$code"
+          fi
+
+      - name: Verify 34 build-time OG PNGs and key routes
+        shell: bash
+        run: |
+          set +e
           node -e '
             const fs = require("fs");
             const path = require("path");
@@ -42,10 +70,50 @@ jobs:
               if (!fs.existsSync(p)) throw new Error(`Missing built route: ${p}`);
             }
             console.log(`Verified ${pngs.length} valid OG PNGs (>5KB each) and core routes.`);
-          '
+          ' > /tmp/og.log 2>&1
+          code=$?
+          cat /tmp/og.log
+          if [ "$code" -ne 0 ]; then
+            msg=$(tail -n 30 /tmp/og.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
+            echo "::error title=OG check failed::$msg"
+            exit "$code"
+          fi
+
       - name: Run unit & CDK assertion tests
-        run: pnpm test
+        shell: bash
+        run: |
+          set +e
+          pnpm test > /tmp/test.log 2>&1
+          code=$?
+          cat /tmp/test.log
+          if [ "$code" -ne 0 ]; then
+            msg=$(tail -n 45 /tmp/test.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
+            echo "::error title=pnpm test failed::$msg"
+            exit "$code"
+          fi
+
       - name: Typecheck workspace
-        run: pnpm typecheck
+        shell: bash
+        run: |
+          set +e
+          pnpm typecheck > /tmp/tsc.log 2>&1
+          code=$?
+          cat /tmp/tsc.log
+          if [ "$code" -ne 0 ]; then
+            msg=$(tail -n 40 /tmp/tsc.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
+            echo "::error title=pnpm typecheck failed::$msg"
+            exit "$code"
+          fi
+
       - name: Synthesize AWS CDK stack
-        run: pnpm --filter @boughtbypalo/infra synth
+        shell: bash
+        run: |
+          set +e
+          pnpm --filter @boughtbypalo/infra synth > /tmp/synth.log 2>&1
+          code=$?
+          cat /tmp/synth.log
+          if [ "$code" -ne 0 ]; then
+            msg=$(tail -n 40 /tmp/synth.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
+            echo "::error title=cdk synth failed::$msg"
+            exit "$code"
+          fi
