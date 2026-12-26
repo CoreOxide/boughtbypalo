@@ -1,4 +1,5 @@
 import * as cdk from "aws-cdk-lib";
+import { BoughtByPaloFoundationStack } from "../lib/boughtbypalo-foundation-stack.js";
 import { BoughtByPaloStack } from "../lib/boughtbypalo-stack.js";
 
 const app = new cdk.App();
@@ -20,6 +21,15 @@ if (concurrencyRaw !== undefined && concurrencyRaw !== "") {
   }
   apiReservedConcurrency = parsed;
 }
+
+new BoughtByPaloFoundationStack(app, "BoughtByPaloFoundationStack", {
+  env: {
+    account: process.env.CDK_DEFAULT_ACCOUNT,
+    region: process.env.CDK_DEFAULT_REGION ?? "us-east-1",
+  },
+  domainName: domainName ?? "boughtbypalo.com",
+  terminationProtection: true,
+});
 
 new BoughtByPaloStack(app, "BoughtByPaloStack", {
   env: {
