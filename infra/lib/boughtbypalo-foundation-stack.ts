@@ -7,6 +7,7 @@ export interface BoughtByPaloFoundationStackProps extends cdk.StackProps {
   domainName?: string;
   githubRepo?: string;
   githubEnvironment?: string;
+  githubOidcSub?: string;
   deployRoleName?: string;
   oidcThumbprints?: string[];
 }
@@ -22,6 +23,9 @@ export class BoughtByPaloFoundationStack extends cdk.Stack {
     const domainName = props.domainName ?? "boughtbypalo.com";
     const githubRepo = props.githubRepo ?? "CoreOxide/boughtbypalo";
     const githubEnvironment = props.githubEnvironment ?? "production";
+    const githubOidcSub =
+      props.githubOidcSub ??
+      `repo:CoreOxide@58911092/boughtbypalo@1510415922:environment:${githubEnvironment}`;
     const deployRoleName = props.deployRoleName ?? "github-actions-boughtbypalo-deploy";
     const oidcThumbprints = props.oidcThumbprints ?? ["ab9d0263244dd0326eb67015705a667e79cfe998"];
 
@@ -47,7 +51,7 @@ export class BoughtByPaloFoundationStack extends cdk.Stack {
         {
           StringEquals: {
             "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-            "token.actions.githubusercontent.com:sub": `repo:${githubRepo}:environment:${githubEnvironment}`,
+            "token.actions.githubusercontent.com:sub": githubOidcSub,
           },
         },
         "sts:AssumeRoleWithWebIdentity",
