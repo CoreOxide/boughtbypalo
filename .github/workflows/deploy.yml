@@ -39,7 +39,7 @@ jobs:
   deploy:
     needs: build-and-verify
     if: github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
-    # environment: production  # Uncomment after updating AWS IAM OIDC trust policy sub to repo:CoreOxide/boughtbypalo:environment:production
+    environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
