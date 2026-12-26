@@ -172,6 +172,13 @@ export function SafetyBoardHero({ initialStats }: Props) {
               Simulate Tomorrow&apos;s Acquisition
             </button>
             <a
+              id="hero-play-game-link"
+              href="/play"
+              className="inline-flex items-center gap-2 rounded-md border-2 border-[#FA582D] bg-[var(--surface)] px-4 py-2.5 text-sm font-bold text-[#FA582D] transition hover:bg-[#FA582D] hover:text-white"
+            >
+              Play M&amp;A Pac-Clash →
+            </a>
+            <a
               href="#triage"
               className="rounded-md border border-[var(--border)] bg-[var(--content)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition hover:bg-[var(--sidebar)]"
             >

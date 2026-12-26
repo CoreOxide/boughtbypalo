@@ -7,6 +7,7 @@ interface Props {
   description: string;
   ogImage?: string;
   canonicalPath?: string;
+  wide?: boolean;
 }
 
 const {
@@ -14,6 +15,7 @@ const {
   description,
   ogImage = "/og/default.png",
   canonicalPath = Astro.url.pathname,
+  wide = false,
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://boughtbypalo.com";
@@ -61,7 +63,7 @@ const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}
   </head>
   <body class="min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">
     <header class="border-b border-[var(--border)] bg-[var(--sidebar)]">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <div class={`mx-auto flex items-center justify-between gap-3 px-4 py-2.5 sm:px-6 ${wide ? "max-w-7xl" : "max-w-6xl"}`}>
         <a href="/" class="flex items-center gap-2 text-xs sm:text-sm font-mono-tabular font-bold tracking-tight">
           <span class="inline-block h-3 w-3 rounded-sm bg-[#FA582D]" aria-hidden="true"></span>
           <span>BOUGHTBYPALO.COM</span>
@@ -71,10 +73,17 @@ const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}
           <a href="/#triage" class="text-[var(--muted)] hover:text-[var(--fg)] hidden sm:inline">Triage Quiz</a>
           <a href="/#badges" class="text-[var(--muted)] hover:text-[var(--fg)] hidden sm:inline">Badge API</a>
           <a
+            id="nav-play-arcade-link"
+            href="/play"
+            class="rounded-md bg-[#FA582D] px-2.5 py-1.5 font-bold text-white transition hover:brightness-110"
+          >
+            Play Arcade
+          </a>
+          <a
             href="https://github.com/CoreOxide/boughtbypalo/issues/new?template=new-acquisition.yml"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-md border border-[#FA582D]/50 bg-[#FA582D]/10 px-2.5 py-1.5 font-bold text-[#FA582D] transition hover:bg-[#FA582D] hover:text-white"
+            class="hidden rounded-md border border-[#FA582D]/50 bg-[#FA582D]/10 px-2.5 py-1.5 font-bold text-[#FA582D] transition hover:bg-[#FA582D] hover:text-white sm:inline-block"
           >
             Report Deal
           </a>
@@ -84,7 +93,7 @@ const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}
     </header>
     <div class="caution-stripe" aria-hidden="true"></div>
 
-    <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
+    <main class={`mx-auto px-4 sm:px-6 ${wide ? "max-w-7xl py-4 sm:py-6" : "max-w-6xl py-8 lg:py-10"}`}>
       <slot />
     </main>
 

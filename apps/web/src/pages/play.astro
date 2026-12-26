@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PaloClashGame } from "../components/PaloClashGame";
+import { GAME_COMPANIES } from "@boughtbypalo/data";
+
+const realDealCount = GAME_COMPANIES.filter((c) => c.isRealPanwDeal).length;
+const bossCount = GAME_COMPANIES.filter((c) => c.isBoss).length;
+---
+
+<BaseLayout
+  title="Palo Alto M&A Pac-Clash — Acquire Startups & Grow Your Market Cap | boughtbypalo.com"
+  description={`Play Palo Alto M&A Pac-Clash across ${GAME_COMPANIES.length} real cybersecurity & tech companies ($15M to $3.56T), including all ${realDealCount} verified Palo Alto Networks acquisitions and ${bossCount} mega-cap bosses.`}
+  ogImage="/og/play.png"
+  canonicalPath="/play"
+  wide={true}
+>
+  <div class="space-y-4">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <div>
+        <div class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[#FA582D]">
+          Unofficial Arcade • {GAME_COMPANIES.length} Real Valuations • All {realDealCount} Real Deals Marked ★
+        </div>
+        <h1 class="text-2xl font-black uppercase tracking-tight sm:text-3xl">
+          Palo Alto M&amp;A Pac-Clash
+        </h1>
+      </div>
+      <a
+        href="/"
+        class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 font-mono-tabular text-xs font-bold text-[var(--muted)] transition hover:border-[#FA582D] hover:text-[var(--fg)]"
+      >
+        ← Back to Incident Board
+      </a>
+    </div>
+
+    <PaloClashGame client:load />
+
+    <details class="rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs text-[var(--muted)]">
+      <summary class="cursor-pointer font-mono-tabular font-bold uppercase tracking-wider text-[var(--fg)]">
+        Controls, Rules &amp; Real Valuation Sources ({GAME_COMPANIES.length} Companies)
+      </summary>
+      <div class="mt-3 grid gap-4 sm:grid-cols-2 leading-relaxed">
+        <div>
+          <strong class="text-[var(--fg)]">Controls &amp; Power-Ups</strong>
+          <ul class="mt-1 list-disc space-y-1 pl-4">
+            <li>Move with <strong>Mouse</strong>, <strong>WASD / Arrow Keys</strong>, or <strong>Touch &amp; Drag</strong> floating joystick.</li>
+            <li>Hold <strong>Space / Shift / Left-Click</strong> (or the <strong>Boost</strong> button) to sprint using Deal Stamina.</li>
+            <li><strong>Magnet</strong> (Due Diligence Magnet) pulls nearby revenue orbs; <strong>Speed Surge</strong> (Stock-Split Surge) grants free sprint speed; <strong>Shield</strong> (Antitrust Shield) blocks 1 bigger-rival collision.</li>
+            <li>Every real company Palo Alto Networks historically acquired is tagged <strong>★ Bought by Palo (Year)</strong> inside the arena. Press <strong>P</strong> or <strong>Esc</strong> to pause.</li>
+          </ul>
+        </div>
+        <div>
+          <strong class="text-[var(--fg)]">Valuation Sources &amp; Disclaimer</strong>
+          <p class="mt-1">
+            Includes all {realDealCount} real Palo Alto Networks acquisitions (2014–Dec 2026; undisclosed historical deals use documented press/filing estimates: Morta Security ~$15M, CirroSecure ~$18M, Portkey ~$140M, Embrace $325M), plus 57 peer acquisitions, private funding valuations (e.g., Island $6.4B, Upwind Security $3.8B, Cato Networks $4.8B, Wiz $32B), and Dec 2026 public market caps including {bossCount} mega-cap bosses from Cloudflare ($129B) up to Alphabet ($3.56T). Unofficial parody — not affiliated with any company shown.
+          </p>
+        </div>
+      </div>
+    </details>
+  </div>
+</BaseLayout>

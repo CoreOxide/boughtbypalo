@@ -1,10 +1,15 @@
-import { RAW_ACQUISITIONS } from "./generated-acquisitions.js";
-import { AcquisitionsListSchema, type Acquisition, type AcquisitionTag } from "./schema.js";
+import { ACQUISITIONS } from "./acquisitions.js";
+import type { Acquisition, AcquisitionTag } from "./schema.js";
 
 export type { Acquisition, AcquisitionTag };
+export { ACQUISITIONS };
 export { AcquisitionSchema, AcquisitionsListSchema, AcquisitionTagSchema } from "./schema.js";
-
-export const ACQUISITIONS: readonly Acquisition[] = AcquisitionsListSchema.parse(RAW_ACQUISITIONS);
+export {
+  GAME_COMPANIES,
+  BOSS_COMPANIES,
+  formatMarketCap,
+  type MarketCompany,
+} from "./game-companies.js";
 
 export function getAcquisitionBySlug(slug: string): Acquisition | undefined {
   return ACQUISITIONS.find((deal) => deal.slug === slug);

@@ -43,7 +43,7 @@ jobs:
             exit "$code"
           fi
 
-      - name: Verify 34 build-time OG PNGs and key routes
+      - name: Verify 35 build-time OG PNGs and key routes
         shell: bash
         run: |
           set +e
@@ -52,7 +52,7 @@ jobs:
             const path = require("path");
             const ogDir = "apps/web/dist/og";
             const pngs = fs.readdirSync(ogDir).filter(f => f.endsWith(".png"));
-            if (pngs.length !== 34) throw new Error(`Expected 34 OG PNGs, found ${pngs.length}`);
+            if (pngs.length !== 35) throw new Error(`Expected 35 OG PNGs, found ${pngs.length}`);
             for (const f of pngs) {
               const buf = fs.readFileSync(path.join(ogDir, f));
               if (buf.subarray(0, 4).toString("hex") !== "89504e47") {
@@ -65,6 +65,8 @@ jobs:
             for (const p of [
               "apps/web/dist/index.html",
               "apps/web/dist/404.html",
+              "apps/web/dist/play/index.html",
+              "apps/web/dist/og/play.png",
               "apps/web/dist/acquisitions/terra-security/index.html",
             ]) {
               if (!fs.existsSync(p)) throw new Error(`Missing built route: ${p}`);
