@@ -55,7 +55,7 @@ describe("BoughtByPaloFoundationStack", () => {
               StringEquals: {
                 "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
                 "token.actions.githubusercontent.com:sub":
-                  "repo:CoreOxide/boughtbypalo:environment:production",
+                  "repo:CoreOxide@58911092/boughtbypalo@1510415922:environment:production",
               },
             },
           },
