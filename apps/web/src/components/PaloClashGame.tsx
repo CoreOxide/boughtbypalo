@@ -61,7 +61,7 @@ function readStoredBestCap(): number {
   try {
     const raw = window.localStorage.getItem(BEST_CAP_STORAGE_KEY);
     const parsed = raw ? Number(raw) : 0;
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+    return Number.isFinite(parsed) && parsed > 0 && parsed <= 1e12 ? parsed : 0;
   } catch {
     return 0;
   }

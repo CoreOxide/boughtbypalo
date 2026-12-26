@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   ACQUISITIONS,
+  AcquisitionsListSchema,
+  AcquisitionSchema,
   BASELINE_PROBABILITY,
   calculateTriageProbability,
   computeStats,
@@ -49,10 +51,30 @@ describe("@boughtbypalo/data", () => {
     expect(calculateTriageProbability(["tel-aviv", "agentic", "already-bought", "repeat-founders", "oss-darling"]).probability).toBe(99.9);
   });
 
-  it("generates deterministic parody press releases", () => {
-    const pr = generateParodyPressRelease("AgentShield AI", ["tel-aviv", "agentic"]);
+  it("generates deterministic parody press releases and strips control/BiDi chars", () => {
+    const pr = generateParodyPressRelease("AgentShield\u202E AI\n", ["tel-aviv", "agentic"]);
+    expect(pr.startupName).toBe("AgentShield AI");
     expect(pr.headline).toContain("AgentShield AI");
     expect(pr.initialBrand).toBe("Prisma AIRS™ AgentShield");
     expect(pr.cortexRenameMonths).toBe(14);
+  });
+
+  it("rejects unsafe URLs, extra properties, invalid calendar dates, and out-of-order entries", () => {
+    const sample = { ...ACQUISITIONS[0]! };
+    for (const badUrl of [
+      "https://www.paloaltonetworks.com@evil.example/press",
+      "http://www.paloaltonetworks.com/press",
+      "javascript:alert(1)",
+      "https://127.0.0.1/internal",
+      "https://localhost/internal",
+      "https://example.com/\nfoo",
+    ]) {
+      expect(AcquisitionSchema.safeParse({ ...sample, sourceUrl: badUrl }).success).toBe(false);
+    }
+    expect(AcquisitionSchema.safeParse({ ...sample, extraField: "nope" }).success).toBe(false);
+    expect(AcquisitionSchema.safeParse({ ...sample, announcedDate: "2026-99-99" }).success).toBe(false);
+    expect(
+      AcquisitionsListSchema.safeParse([ACQUISITIONS[1]!, ACQUISITIONS[0]!]).success,
+    ).toBe(false);
   });
 });

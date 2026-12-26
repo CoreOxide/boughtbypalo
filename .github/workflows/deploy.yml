@@ -5,36 +5,75 @@ on:
   push:
     branches: [main]
 
-permissions:
-  id-token: write
-  contents: read
+permissions: {}
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    if: vars.AWS_DEPLOY_ROLE_ARN != ''
+  build-and-verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - name: Configure AWS credentials (OIDC)
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: us-east-1
+          cache: "pnpm"
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
-      - name: Build & test
+        run: pnpm install --frozen-lockfile
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=high
+      - name: Build, test & typecheck
         run: |
           pnpm build
           pnpm test
+          pnpm typecheck
+
+  deploy:
+    needs: build-and-verify
+    if: github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE_ARN != ''
+    # environment: production  # Uncomment after updating AWS IAM OIDC trust policy sub to repo:CoreOxide/boughtbypalo:environment:production
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: "pnpm"
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build workspace
+        run: pnpm build
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+          role-duration-seconds: 900
+          role-session-name: gha-boughtbypalo-${{ github.run_id }}
+          mask-aws-account-id: true
       - name: Deploy CDK Stack
         working-directory: infra
+        env:
+          DOMAIN_NAME: ${{ vars.DOMAIN_NAME }}
+          HOSTED_ZONE_ID: ${{ vars.HOSTED_ZONE_ID }}
         run: |
-          ARGS=""
-          if [ -n "${{ vars.DOMAIN_NAME }}" ] && [ -n "${{ vars.HOSTED_ZONE_ID }}" ]; then
-            ARGS="-c domainName=${{ vars.DOMAIN_NAME }} -c hostedZoneId=${{ vars.HOSTED_ZONE_ID }}"
+          ARGS=()
+          if [[ -n "$DOMAIN_NAME" && -n "$HOSTED_ZONE_ID" ]]; then
+            ARGS=(-c "domainName=$DOMAIN_NAME" -c "hostedZoneId=$HOSTED_ZONE_ID")
           fi
-          pnpm exec cdk deploy --require-approval never $ARGS
+          pnpm exec cdk deploy --require-approval never "${ARGS[@]}"

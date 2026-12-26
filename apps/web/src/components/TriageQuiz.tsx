@@ -63,12 +63,19 @@ export function TriageQuiz() {
     if (!cardRef.current || downloading) return;
     setDownloading(true);
     try {
-      const safeName = pr.startupName.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 32) || "startup";
+      const safeName =
+        pr.startupName
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 32) || "startup";
       await snapdom.download(cardRef.current, {
         format: "png",
         scale: 2,
         filename: `boughtbypalo-${safeName}`,
       });
+    } catch {
+      // Download may be blocked by browser policy or CSP
     } finally {
       setDownloading(false);
     }

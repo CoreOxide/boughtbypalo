@@ -9,3 +9,10 @@ packages/data/src/generated-acquisitions.ts
 .env
 .env.*
 !.env.example
+cdk.context.json
+.cdk.staging/
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc

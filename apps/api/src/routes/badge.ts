@@ -1,21 +1,5 @@
 import { computeStats } from "@boughtbypalo/data";
-
-function escapeXml(value: string): string {
-  return value.replace(/[&<>"']/g, (ch) => {
-    switch (ch) {
-      case "&":
-        return "&amp;";
-      case "<":
-        return "&lt;";
-      case ">":
-        return "&gt;";
-      case '"':
-        return "&quot;";
-      default:
-        return "&#39;";
-    }
-  });
-}
+import { BASE_SECURITY_HEADERS, escapeXml } from "../lib/security.js";
 
 export function handleBadge(isHead = false, now: Date = new Date()) {
   const { daysSinceLast } = computeStats(now);
@@ -41,7 +25,10 @@ export function handleBadge(isHead = false, now: Date = new Date()) {
   return {
     statusCode: 200,
     headers: {
+      ...BASE_SECURITY_HEADERS,
       "Content-Type": "image/svg+xml; charset=utf-8",
+      "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'; sandbox",
+      "Cross-Origin-Resource-Policy": "cross-origin",
       "Cache-Control": "public, max-age=60, s-maxage=300",
     },
     body: isHead ? "" : svg,

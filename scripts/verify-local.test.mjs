@@ -9,19 +9,29 @@ import vm from "node:vm";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
 
-function loadUrlRewriteHandler() {
-  const code = readFileSync(join(root, "infra/lib/cf-functions/url-rewrite.js"), "utf8");
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+function loadCfFunction(relPath) {
+  const code = readFileSync(join(root, relPath), "utf8");
   const context = {};
   vm.createContext(context);
-  vm.runInContext(code, context);
+  vm.runInContext(code, context, { timeout: 1000 });
   return context.handler;
+}
+
+function loadUrlRewriteHandler() {
+  return loadCfFunction("infra/lib/cf-functions/url-rewrite.js");
+}
+
+function loadOgNormalizeHandler() {
+  return loadCfFunction("infra/lib/cf-functions/og-normalize.js");
 }
 
 function parseAcquisitionsYaml(raw) {
   const blocks = raw.split(/\n(?=- slug:)/).slice(1);
   return blocks.map((block) => {
     const lines = block.split("\n");
-    const entry = { rebrandChain: [], tags: [] };
+    const entry = Object.assign(Object.create(null), { rebrandChain: [], tags: [] });
     let listKey = null;
     for (const line of lines) {
       if (!line.trim() || line.trim().startsWith("#")) continue;
@@ -33,6 +43,9 @@ function parseAcquisitionsYaml(raw) {
       const kv = line.match(/^\s*(?:-\s+)?([a-zA-Z0-9]+):\s*(.*)$/);
       if (!kv) continue;
       const [, key, rawVal] = kv;
+      if (FORBIDDEN_KEYS.has(key)) {
+        throw new Error(`Forbidden YAML key detected: ${key}`);
+      }
       const val = rawVal.trim();
       if (val === "") {
         listKey = key;
@@ -57,12 +70,44 @@ function parseAcquisitionsYaml(raw) {
 
 describe("CloudFront url-rewrite function (JS_2_0)", () => {
   const handler = loadUrlRewriteHandler();
-  const run = (host, uri) => handler({ request: { headers: { host: { value: host } }, uri } });
+  const run = (host, uri, querystring) =>
+    handler({ request: { headers: { host: { value: host } }, uri, querystring } });
 
-  it("redirects www.boughtbypalo.com to apex with 301", () => {
-    const res = run("www.boughtbypalo.com", "/acquisitions/terra-security");
+  it("redirects www.boughtbypalo.com to apex with 301 and HSTS + nosniff", () => {
+    const res = run("www.boughtbypalo.com", "/acquisitions/terra-security", {
+      ref: { value: "hn" },
+    });
     assert.equal(res.statusCode, 301);
-    assert.equal(res.headers.location.value, "https://boughtbypalo.com/acquisitions/terra-security");
+    assert.equal(
+      res.headers.location.value,
+      "https://boughtbypalo.com/acquisitions/terra-security?ref=hn",
+    );
+    assert.match(res.headers["strict-transport-security"].value, /max-age=63072000; includeSubDomains/);
+    assert.equal(res.headers["x-content-type-options"].value, "nosniff");
+  });
+
+  it("redirects uppercase WWW.boughtbypalo.com and collapses leading //", () => {
+    const res = run("WWW.boughtbypalo.com", "//evil.com");
+    assert.equal(res.statusCode, 301);
+    assert.equal(res.headers.location.value, "https://boughtbypalo.com/evil.com");
+  });
+
+  it("does not redirect malformed bare www. host", () => {
+    const res = run("www.", "/");
+    assert.equal(res.uri, "/index.html");
+  });
+
+  it("rejects traversal, backslashes, and encoded traversal with 400", () => {
+    for (const badUri of ["/../etc/passwd", "/a/../b", "/a%2e%2eb", "/a\\b", "/a%5cb"]) {
+      const res = run("boughtbypalo.com", badUri);
+      assert.equal(res.statusCode, 400, `Expected 400 for ${badUri}`);
+      assert.equal(res.headers["cache-control"].value, "no-store");
+    }
+  });
+
+  it("collapses duplicate slashes and checks only final segment for extension", () => {
+    assert.equal(run("boughtbypalo.com", "//play//").uri, "/play/index.html");
+    assert.equal(run("boughtbypalo.com", "/v1.0/docs").uri, "/v1.0/docs/index.html");
   });
 
   it("rewrites root / to /index.html", () => {
@@ -105,6 +150,65 @@ describe("CloudFront url-rewrite function (JS_2_0)", () => {
 
   it("leaves /og/play.png untouched", () => {
     assert.equal(run("boughtbypalo.com", "/og/play.png").uri, "/og/play.png");
+  });
+});
+
+describe("CloudFront og-normalize function (JS_2_0)", () => {
+  const handler = loadOgNormalizeHandler();
+  const run = (host, querystring) =>
+    handler({ request: { headers: { host: { value: host } }, uri: "/api/og", querystring } });
+
+  it("redirects www. to apex with HSTS and preserved query params", () => {
+    const res = run("WWW.boughtbypalo.com", { startup: { value: "Test" } });
+    assert.equal(res.statusCode, 301);
+    assert.equal(res.headers.location.value, "https://boughtbypalo.com/api/og?startup=Test");
+    assert.match(res.headers["strict-transport-security"].value, /includeSubDomains/);
+  });
+
+  it("rejects oversized allowlisted params with 400", () => {
+    const res = run("boughtbypalo.com", { startup: { value: "A".repeat(257) } });
+    assert.equal(res.statusCode, 400);
+    assert.equal(res.headers["cache-control"].value, "no-store");
+  });
+
+  it("strips unknown params, BiDi/control chars, and clamps prob & price", () => {
+    const res = run("boughtbypalo.com", {
+      extra: { value: "cachebust" },
+      startup: { value: "  Acme\u202E%20%20AI\n" },
+      brand: { value: "<script>Cortex</script>" },
+      price: { value: "not-a-price" },
+      prob: { value: "150" },
+    });
+    assert.equal(res.querystring.extra, undefined);
+    assert.equal(res.querystring.price, undefined);
+    assert.equal(res.querystring.prob.value, "99.9");
+    assert.equal(res.querystring.startup.value, "Acme AI");
+    assert.equal(res.querystring.brand.value, "scriptCortex/script");
+  });
+});
+
+describe("Workflow & robots.txt security invariants", () => {
+  it("pins all GitHub Actions to 40-char SHAs with persist-credentials: false and no vars in run:", () => {
+    for (const rel of [".github/workflows/ci.yml", ".github/workflows/deploy.yml"]) {
+      const text = readFileSync(join(root, rel), "utf8");
+      const usesLines = [...text.matchAll(/uses:\s*([^\s]+)/g)].map((m) => m[1]);
+      assert.ok(usesLines.length > 0, `No uses: lines found in ${rel}`);
+      for (const ref of usesLines) {
+        assert.match(ref, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+@[0-9a-f]{40}$/, `Unpinned action in ${rel}: ${ref}`);
+      }
+      assert.ok(text.includes("persist-credentials: false"), `${rel} must set persist-credentials: false`);
+      const runBlocks = [...text.matchAll(/run:\s*(?:\|\s*\n((?:[ \t]+.*\n?)*)|([^\n]+))/g)];
+      for (const blk of runBlocks) {
+        const body = blk[1] ?? blk[2] ?? "";
+        assert.ok(!body.includes("${{ vars."), `${rel} must not interpolate vars directly in run:`);
+      }
+    }
+  });
+
+  it("disallows /api/ crawling in robots.txt and removes dangling sitemap", () => {
+    const robots = readFileSync(join(root, "apps/web/public/robots.txt"), "utf8");
+    assert.match(robots, /Disallow:\s*\/api\//);
+    assert.ok(!robots.includes("sitemap-index.xml"));
   });
 });
 

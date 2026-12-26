@@ -8,6 +8,7 @@ interface Props {
   ogImage?: string;
   canonicalPath?: string;
   wide?: boolean;
+  noindex?: boolean;
 }
 
 const {
@@ -16,11 +17,24 @@ const {
   ogImage = "/og/default.png",
   canonicalPath = Astro.url.pathname,
   wide = false,
+  noindex = false,
 } = Astro.props;
 
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://boughtbypalo.com";
-const canonicalUrl = `${siteUrl}${canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`}`;
-const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}`;
+const safeCanonicalPath = canonicalPath.startsWith("//")
+  ? "/"
+  : canonicalPath.startsWith("/")
+    ? canonicalPath
+    : `/${canonicalPath}`;
+const canonicalUrl = new URL(safeCanonicalPath, siteUrl).toString();
+const fullOgImage = ogImage.startsWith("https://")
+  ? ogImage
+  : new URL(
+      ogImage.startsWith("/") && !ogImage.startsWith("//")
+        ? ogImage
+        : `/${ogImage.replace(/^\/+/, "")}`,
+      siteUrl,
+    ).toString();
 ---
 
 <!doctype html>
@@ -29,7 +43,11 @@ const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
     <title>{title}</title>
     <meta name="description" content={description} />
 
@@ -46,20 +64,7 @@ const fullOgImage = ogImage.startsWith("http") ? ogImage : `${siteUrl}${ogImage}
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={fullOgImage} />
 
-    <script is:inline>
-      (function () {
-        try {
-          var saved = localStorage.getItem("theme");
-          if (saved === "light") {
-            document.documentElement.classList.remove("dark");
-          } else if (saved === "dark") {
-            document.documentElement.classList.add("dark");
-          } else if (window.matchMedia && !window.matchMedia("(prefers-color-scheme: dark)").matches) {
-            document.documentElement.classList.remove("dark");
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script is:inline src="/theme-init.js"></script>
   </head>
   <body class="min-h-screen bg-[var(--bg)] text-[var(--fg)] antialiased">
     <header class="border-b border-[var(--border)] bg-[var(--sidebar)]">
