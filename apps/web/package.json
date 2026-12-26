@@ -19,7 +19,7 @@
     "@zumer/snapdom": "^3.10.2",
     "astro": "^7.4.9",
     "canvas-confetti": "^1.9.3",
-    "lucide-react": "^0.475.0",
+    "lucide-react": "^1.94.0",
     "motion": "^12.4.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
