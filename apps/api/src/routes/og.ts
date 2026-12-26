@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render } from "takumi-js";
+import { BASE_SECURITY_HEADERS, escapeXml as escapeHtml } from "../lib/security.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -12,30 +13,27 @@ let cachedWasm: Promise<Buffer> | null = null;
 let cachedFonts: Promise<Array<{ name: string; data: Buffer; weight: number; style: "normal" }>> | null =
   null;
 
-export function sanitizeParam(raw: string | undefined, fallback: string, maxLen: number): string {
-  const cleaned = (raw ?? "")
-    .replace(/[\u0000-\u001f\u007f<>]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, maxLen);
-  return cleaned || fallback;
+function clampCodePoints(value: string, maxLen: number): string {
+  return Array.from(value).slice(0, maxLen).join("");
 }
 
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (ch) => {
-    switch (ch) {
-      case "&":
-        return "&amp;";
-      case "<":
-        return "&lt;";
-      case ">":
-        return "&gt;";
-      case '"':
-        return "&quot;";
-      default:
-        return "&#39;";
-    }
-  });
+export function sanitizeParam(raw: unknown, fallback: string, maxLen: number): string {
+  const safeFallback = clampCodePoints(fallback, maxLen);
+  if (typeof raw !== "string") {
+    return safeFallback;
+  }
+  const cleaned = clampCodePoints(
+    raw
+      .slice(0, maxLen * 4)
+      .normalize("NFC")
+      .replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, "")
+      .replace(/\p{M}+/gu, "")
+      .replace(/[^\p{L}\p{N}\s.,&'"+$€£~™\-–—/()]/gu, "")
+      .replace(/\s+/g, " ")
+      .trim(),
+    maxLen,
+  );
+  return cleaned || safeFallback;
 }
 
 async function loadWasmModule(): Promise<Buffer> {
@@ -55,7 +53,10 @@ async function loadWasmModule(): Promise<Buffer> {
             ? fileURLToPath(String(rawUrl))
             : String(rawUrl);
       return readFile(resolvedPath);
-    })();
+    })().catch((err) => {
+      cachedWasm = null;
+      throw err;
+    });
   }
   return cachedWasm;
 }
@@ -77,7 +78,10 @@ async function loadFonts() {
         { name: "Inter", data: interBold, weight: 700, style: "normal" as const },
         { name: "JetBrains Mono", data: monoBold, weight: 700, style: "normal" as const },
       ];
-    })();
+    })().catch((err) => {
+      cachedFonts = null;
+      throw err;
+    });
   }
   return cachedFonts;
 }
@@ -88,14 +92,19 @@ export async function handleOg(
 ) {
   const startup = sanitizeParam(query.startup, "YourStartup AI", 48);
   const brand = sanitizeParam(query.brand, `Prisma AIRS ${startup}`, 48);
-  const price = sanitizeParam(query.price, "~$525M", 16);
-  const parsedProb = Number.parseFloat(query.prob ?? "89.1");
+  const rawPrice = typeof query.price === "string" ? query.price.trim().slice(0, 16) : "";
+  const price = /^~?\$?\d{1,4}(?:\.\d{1,2})?[MBT]?$/i.test(rawPrice) ? rawPrice : "~$525M";
+  const rawProb = typeof query.prob === "string" ? query.prob.trim().slice(0, 16) : "";
+  const parsedProb = /^\d{1,3}(?:\.\d{1,2})?$/.test(rawProb) ? Number(rawProb) : Number.NaN;
   const prob = Number.isFinite(parsedProb)
     ? Math.min(99.9, Math.max(78.4, parsedProb)).toFixed(1)
     : "89.1";
 
   const headers = {
+    ...BASE_SECURITY_HEADERS,
     "Content-Type": "image/png",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "Cross-Origin-Resource-Policy": "cross-origin",
     "Cache-Control": "public, max-age=86400, s-maxage=604800",
   };
 

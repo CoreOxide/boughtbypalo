@@ -1,4 +1,5 @@
 import { computeStats } from "@boughtbypalo/data";
+import { BASE_SECURITY_HEADERS } from "../lib/security.js";
 
 export function handleStatus(isHead = false, now: Date = new Date()) {
   const stats = computeStats(now);
@@ -28,7 +29,10 @@ export function handleStatus(isHead = false, now: Date = new Date()) {
   return {
     statusCode: 200,
     headers: {
+      ...BASE_SECURITY_HEADERS,
       "Content-Type": "application/json; charset=utf-8",
+      "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+      "Cross-Origin-Resource-Policy": "cross-origin",
       "Cache-Control": "public, max-age=60, s-maxage=300",
       "Access-Control-Allow-Origin": "*",
     },

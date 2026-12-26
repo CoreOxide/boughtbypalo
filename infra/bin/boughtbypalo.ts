@@ -5,6 +5,21 @@ const app = new cdk.App();
 
 const domainName = app.node.tryGetContext("domainName") as string | undefined;
 const hostedZoneId = app.node.tryGetContext("hostedZoneId") as string | undefined;
+const enableWafRaw = app.node.tryGetContext("enableWaf");
+const enableWaf = enableWafRaw === true || enableWafRaw === "true";
+
+const terminationRaw = app.node.tryGetContext("terminationProtection");
+const terminationProtection = terminationRaw === true || terminationRaw === "true";
+
+const concurrencyRaw = app.node.tryGetContext("apiReservedConcurrency");
+let apiReservedConcurrency: number | undefined;
+if (concurrencyRaw !== undefined && concurrencyRaw !== "") {
+  const parsed = Number(concurrencyRaw);
+  if (!Number.isInteger(parsed) || parsed < 1) {
+    throw new Error(`Invalid apiReservedConcurrency context value: ${String(concurrencyRaw)}`);
+  }
+  apiReservedConcurrency = parsed;
+}
 
 new BoughtByPaloStack(app, "BoughtByPaloStack", {
   env: {
@@ -13,4 +28,7 @@ new BoughtByPaloStack(app, "BoughtByPaloStack", {
   },
   domainName,
   hostedZoneId,
+  enableWaf,
+  apiReservedConcurrency,
+  terminationProtection,
 });

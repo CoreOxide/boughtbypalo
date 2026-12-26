@@ -42,11 +42,17 @@ CloudFront requires ACM certificates in `us-east-1`, so the stack defaults to `u
 cd infra
 pnpm exec cdk bootstrap aws://<ACCOUNT_ID>/us-east-1
 
-# Option A: Immediate deploy on https://<id>.cloudfront.net (no DNS required)
+# Option A: Immediate dev/staging deploy on https://<id>.cloudfront.net (no DNS required)
+# Note: CloudFront's default *.cloudfront.net certificate uses TLSv1.0; use Option B for production.
 pnpm exec cdk deploy
 
-# Option B: Custom domain boughtbypalo.com + www redirect + ACM TLS via Route 53
+# Option B: Production custom domain boughtbypalo.com + www redirect + ACM TLS (TLSv1.2_2021) via Route 53
 pnpm exec cdk deploy \
   -c domainName=boughtbypalo.com \
   -c hostedZoneId=<YOUR_ROUTE53_HOSTED_ZONE_ID>
+
+# Optional security hardening flags (can be appended to Option B):
+#   -c enableWaf=true              # Adds AWS WAFv2 CLOUDFRONT rate limiting (~$6-8/mo)
+#   -c apiReservedConcurrency=15   # Caps ApiFunction concurrency (requires >=115 account quota)
+#   -c terminationProtection=true  # Prevents accidental cdk destroy
 ```

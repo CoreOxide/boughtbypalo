@@ -1,0 +1,5 @@
+/.github/ @CoreOxide
+/infra/ @CoreOxide
+/pnpm-workspace.yaml @CoreOxide
+/package.json @CoreOxide
+/pnpm-lock.yaml @CoreOxide

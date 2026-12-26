@@ -788,6 +788,9 @@ export function stepGame(
         rebrandTarget: ai.company.rebrandTarget,
       };
       player.acquiredTokens.push(token);
+      if (player.acquiredTokens.length > 200) {
+        player.acquiredTokens.shift();
+      }
       player.totalDealsClosed += 1;
       if (ai.company.isRealPanwDeal && ai.company.panwSlug) {
         if (!state.uniquePanwSlugsAcquired.includes(ai.company.panwSlug)) {
@@ -928,7 +931,7 @@ export function stepGame(
         const shedCount = Math.min(2, player.acquiredTokens.length);
         for (let s = 0; s < shedCount; s++) {
           const popped = player.acquiredTokens.pop();
-          if (popped) {
+          if (popped && state.pellets.length < 200) {
             const spAngle = Math.random() * Math.PI * 2;
             const spDist = playerRadius + randomRange(40, 110);
             state.pellets.push(

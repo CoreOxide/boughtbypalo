@@ -5,25 +5,25 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/extract-csp-hashes.mjs",
     "preview": "astro preview",
     "typecheck": "astro sync && tsc --noEmit"
   },
   "dependencies": {
-    "@astrojs/react": "^4.2.1",
+    "@astrojs/react": "^7.1.0",
     "@boughtbypalo/data": "workspace:*",
     "@fontsource/inter": "^5.1.1",
     "@fontsource/jetbrains-mono": "^5.1.1",
     "@number-flow/react": "^0.6.0",
-    "@tailwindcss/vite": "^4.0.9",
+    "@tailwindcss/vite": "^4.3.0",
     "@zumer/snapdom": "^3.10.2",
-    "astro": "^5.3.0",
+    "astro": "^7.4.9",
     "canvas-confetti": "^1.9.3",
     "lucide-react": "^0.475.0",
     "motion": "^12.4.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwindcss": "^4.0.9",
+    "tailwindcss": "^4.3.0",
     "takumi-js": "^2.23.2"
   },
   "devDependencies": {

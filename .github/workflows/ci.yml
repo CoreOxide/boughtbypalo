@@ -4,49 +4,41 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+          cache: "pnpm"
 
       - name: Run zero-dep local Node tests
         run: node --test scripts/verify-local.test.mjs
 
       - name: Install dependencies
-        shell: bash
-        run: |
-          set +e
-          pnpm install --no-frozen-lockfile --reporter=append-only > /tmp/install.log 2>&1
-          code=$?
-          cat /tmp/install.log
-          if [ "$code" -ne 0 ]; then
-            msg=$(tail -n 40 /tmp/install.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
-            echo "::error title=pnpm install failed::$msg"
-            exit "$code"
-          fi
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level=high
 
       - name: Build data & web
-        shell: bash
-        run: |
-          set +e
-          pnpm build > /tmp/build.log 2>&1
-          code=$?
-          cat /tmp/build.log
-          if [ "$code" -ne 0 ]; then
-            msg=$(tail -n 40 /tmp/build.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
-            echo "::error title=pnpm build failed::$msg"
-            exit "$code"
-          fi
+        run: pnpm build
 
-      - name: Verify 35 build-time OG PNGs and key routes
-        shell: bash
+      - name: Verify 35 build-time OG PNGs, CSP manifest, and key routes
         run: |
-          set +e
           node -e '
             const fs = require("fs");
             const path = require("path");
@@ -68,54 +60,23 @@ jobs:
               "apps/web/dist/play/index.html",
               "apps/web/dist/og/play.png",
               "apps/web/dist/acquisitions/terra-security/index.html",
+              "apps/web/dist/theme-init.js",
+              "apps/web/dist/csp-hashes.json",
             ]) {
-              if (!fs.existsSync(p)) throw new Error(`Missing built route: ${p}`);
+              if (!fs.existsSync(p)) throw new Error(`Missing built artifact: ${p}`);
             }
-            console.log(`Verified ${pngs.length} valid OG PNGs (>5KB each) and core routes.`);
-          ' > /tmp/og.log 2>&1
-          code=$?
-          cat /tmp/og.log
-          if [ "$code" -ne 0 ]; then
-            msg=$(tail -n 30 /tmp/og.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
-            echo "::error title=OG check failed::$msg"
-            exit "$code"
-          fi
+            const csp = JSON.parse(fs.readFileSync("apps/web/dist/csp-hashes.json", "utf8"));
+            if (!Array.isArray(csp.scriptHashes)) {
+              throw new Error("Invalid dist/csp-hashes.json: scriptHashes must be an array");
+            }
+            console.log(`Verified ${pngs.length} valid OG PNGs (>5KB each), core routes, theme-init.js, and ${csp.scriptHashes.length} CSP script hash(es).`);
+          '
 
       - name: Run unit & CDK assertion tests
-        shell: bash
-        run: |
-          set +e
-          pnpm test > /tmp/test.log 2>&1
-          code=$?
-          cat /tmp/test.log
-          if [ "$code" -ne 0 ]; then
-            msg=$(tail -n 45 /tmp/test.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
-            echo "::error title=pnpm test failed::$msg"
-            exit "$code"
-          fi
+        run: pnpm test
 
       - name: Typecheck workspace
-        shell: bash
-        run: |
-          set +e
-          pnpm typecheck > /tmp/tsc.log 2>&1
-          code=$?
-          cat /tmp/tsc.log
-          if [ "$code" -ne 0 ]; then
-            msg=$(tail -n 40 /tmp/tsc.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
-            echo "::error title=pnpm typecheck failed::$msg"
-            exit "$code"
-          fi
+        run: pnpm typecheck
 
       - name: Synthesize AWS CDK stack
-        shell: bash
-        run: |
-          set +e
-          pnpm --filter @boughtbypalo/infra synth > /tmp/synth.log 2>&1
-          code=$?
-          cat /tmp/synth.log
-          if [ "$code" -ne 0 ]; then
-            msg=$(tail -n 40 /tmp/synth.log | tr '\r\n' ' ' | sed 's/%/%25/g' | cut -c1-1500)
-            echo "::error title=cdk synth failed::$msg"
-            exit "$code"
-          fi
+        run: pnpm --filter @boughtbypalo/infra synth

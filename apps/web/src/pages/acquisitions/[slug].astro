@@ -153,16 +153,18 @@ const xShareUrl = `https://twitter.com/intent/tweet?text=${shareText}&url=${enco
     </div>
   </div>
 
-  <script is:inline>
+  <script>
     const btn = document.getElementById("copy-deal-url");
     if (btn) {
       btn.addEventListener("click", async () => {
         const url = btn.getAttribute("data-url") || window.location.href;
         try {
           await navigator.clipboard.writeText(url);
-        } catch (e) {}
-        btn.textContent = "Copied!";
-        setTimeout(() => {
+          btn.textContent = "Copied!";
+        } catch {
+          btn.textContent = "Copy failed";
+        }
+        window.setTimeout(() => {
           btn.textContent = "Copy Slack Link";
         }, 1800);
       });

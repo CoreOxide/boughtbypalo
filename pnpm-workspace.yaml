@@ -5,4 +5,12 @@ packages:
 
 allowBuilds:
   esbuild: true
-  sharp: true
+  sharp: false
+
+minimumReleaseAge: 4320
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 525600
+blockExoticSubdeps: true
+
+overrides:
+  "svgo>css-select": "^7.0.0"

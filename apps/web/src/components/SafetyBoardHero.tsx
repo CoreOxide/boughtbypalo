@@ -8,12 +8,20 @@ interface Props {
   initialStats: SiteStats;
 }
 
+let chimeCtx: AudioContext | null = null;
+
 function playCashChime() {
   try {
     const AudioCtx =
       window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
-    const ctx = new AudioCtx();
+    if (!chimeCtx || chimeCtx.state === "closed") {
+      chimeCtx = new AudioCtx();
+    }
+    const ctx = chimeCtx;
+    if (ctx.state === "suspended") {
+      void ctx.resume();
+    }
     const now = ctx.currentTime;
     const notes = [880, 1318.5];
     notes.forEach((freq, idx) => {
