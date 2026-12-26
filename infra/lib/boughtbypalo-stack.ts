@@ -528,7 +528,10 @@ export class BoughtByPaloStack extends cdk.Stack {
 
       const deployHashed = new s3deploy.BucketDeployment(this, "DeployHashedAssets", {
         destinationBucket: this.siteBucket,
-        sources: [s3deploy.Source.asset(webDistDir, { exclude: ["**", "!_astro/**"] })],
+        // Point directly at dist/_astro: CDK's glob exclude ["**", "!_astro/**"] prunes the
+        // _astro directory itself before the negation can re-include its files (empty upload).
+        sources: [s3deploy.Source.asset(join(webDistDir, "_astro"))],
+        destinationKeyPrefix: "_astro/",
         cacheControl: [
           s3deploy.CacheControl.fromString("public, max-age=31536000, immutable"),
         ],
