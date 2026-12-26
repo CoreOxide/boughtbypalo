@@ -202,6 +202,10 @@ describe("Workflow & robots.txt security invariants", () => {
         const body = blk[1] ?? blk[2] ?? "";
         assert.ok(!body.includes("${{ vars."), `${rel} must not interpolate vars directly in run:`);
       }
+      if (rel.endsWith("deploy.yml")) {
+        assert.match(text, /^\s+environment:\s*production\s*$/m, "deploy.yml must require environment: production");
+        assert.ok(text.includes("github.ref == 'refs/heads/main'"), "deploy.yml must guard deploy on refs/heads/main");
+      }
     }
   });
 
