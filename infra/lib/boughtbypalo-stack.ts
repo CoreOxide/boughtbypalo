@@ -147,7 +147,7 @@ export class BoughtByPaloStack extends cdk.Stack {
         target: "node24",
         externalModules: ["@takumi-rs/core", "takumi-js/wasm-url"],
         banner:
-          'import { createRequire as __bCreateRequire } from "node:module"; const require = __bCreateRequire(import.meta.url);',
+          "import { createRequire as __bCreateRequire } from 'node:module'; const require = __bCreateRequire(import.meta.url);",
         commandHooks: {
           beforeBundling: () => [],
           beforeInstall: () => [],
