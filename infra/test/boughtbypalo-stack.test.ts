@@ -151,6 +151,9 @@ describe("BoughtByPaloStack", () => {
     template.resourceCountIs("AWS::CertificateManager::Certificate", 0);
     template.resourceCountIs("AWS::Route53::RecordSet", 0);
     expect(stack.apiFunction.architecture.name).toBe("arm64");
+    template.hasResourceProperties("AWS::Lambda::Function", {
+      Runtime: "nodejs24.x",
+    });
   });
 
   it("provisions ACM certificate, explicit TLSv1.2_2021, and apex + www Route 53 A/AAAA records when custom domain context is passed", () => {

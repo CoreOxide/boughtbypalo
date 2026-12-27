@@ -126,9 +126,9 @@ export class BoughtByPaloStack extends cdk.Stack {
     });
     apiLogGroup.grantWrite(apiRole);
 
-    // 4. Dynamic OG + Live Badge + Status JSON Lambda (arm64, Node.js 22)
+    // 4. Dynamic OG + Live Badge + Status JSON Lambda (arm64, Node.js 24)
     this.apiFunction = new nodejs.NodejsFunction(this, "ApiFunction", {
-      runtime: lambda.Runtime.NODEJS_22_X,
+      runtime: lambda.Runtime.NODEJS_24_X,
       architecture: lambda.Architecture.ARM_64,
       memorySize: 512,
       timeout: cdk.Duration.seconds(10),
@@ -144,7 +144,7 @@ export class BoughtByPaloStack extends cdk.Stack {
       bundling: {
         format: nodejs.OutputFormat.ESM,
         minify: true,
-        target: "node22",
+        target: "node24",
         externalModules: ["@takumi-rs/core", "takumi-js/wasm-url"],
         banner:
           'import { createRequire as __bCreateRequire } from "node:module"; const require = __bCreateRequire(import.meta.url);',
