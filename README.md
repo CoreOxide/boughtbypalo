@@ -6,7 +6,7 @@
 
 - **`packages/data`**: Single source of truth (`acquisitions.yaml`) validated with Zod, compiled for zero-FS-runtime-dependency consumption across Astro and AWS Lambda.
 - **`apps/web`**: Astro static site + React 19 islands + Tailwind CSS v4 + `@number-flow/react` + `motion` + `canvas-confetti` + `@zumer/snapdom` + **34 build-time `1200×630` PNG OG cards** via `takumi-js`.
-- **`apps/api`**: Lightweight `arm64` Node.js 22 AWS Lambda Function URL (behind CloudFront OAC with `AWS_IAM` auth) serving:
+- **`apps/api`**: Lightweight `arm64` Node.js 24 AWS Lambda Function URL (behind CloudFront OAC with `AWS_IAM` auth) serving:
   - `GET /api/og?startup=...&price=...&brand=...&prob=...` — dynamic custom parody OG PNG (`@takumi-rs/wasm`, cached 7 days at CloudFront edge)
   - `GET /api/badge.svg` — live Shields.io-style SVG badge (cached 5 min)
   - `GET /api/status.json` — public JSON status feed (cached 5 min)
