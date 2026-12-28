@@ -20,7 +20,7 @@
     "astro": "^7.4.9",
     "canvas-confetti": "^1.9.3",
     "lucide-react": "^1.94.0",
-    "motion": "^12.4.7",
+    "motion": "^15.0.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.3.0",
