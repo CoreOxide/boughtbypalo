@@ -12,7 +12,7 @@
   "dependencies": {
     "@astrojs/react": "^7.1.0",
     "@boughtbypalo/data": "workspace:*",
-    "@fontsource/inter": "^5.1.1",
+    "@fontsource/inter": "^6.0.0",
     "@fontsource/jetbrains-mono": "^5.1.1",
     "@number-flow/react": "^0.6.0",
     "@tailwindcss/vite": "^4.3.0",
