@@ -24,7 +24,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.3.0",
-    "takumi-js": "^2.23.2"
+    "takumi-js": "^2.24.0"
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.6.4",
