@@ -10,7 +10,7 @@
   "dependencies": {
     "@boughtbypalo/data": "workspace:*",
     "@fontsource/inter": "^5.1.1",
-    "@fontsource/jetbrains-mono": "^5.1.1",
+    "@fontsource/jetbrains-mono": "^6.0.0",
     "takumi-js": "^2.23.2"
   },
   "devDependencies": {

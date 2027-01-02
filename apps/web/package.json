@@ -13,7 +13,7 @@
     "@astrojs/react": "^7.1.0",
     "@boughtbypalo/data": "workspace:*",
     "@fontsource/inter": "^5.1.1",
-    "@fontsource/jetbrains-mono": "^5.1.1",
+    "@fontsource/jetbrains-mono": "^6.0.0",
     "@number-flow/react": "^0.6.0",
     "@tailwindcss/vite": "^4.3.0",
     "@zumer/snapdom": "^3.10.2",
